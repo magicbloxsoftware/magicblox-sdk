@@ -81,7 +81,7 @@ class MainActivity : AppCompatActivity() {
      * the sample at your local Worker:
      *
      *   adb shell am start -n com.magicblox.sample/.ui.main.MainActivity \
-     *       --es worker_url http://localhost:8787 --ei book_id 578 --ez dev_mode false
+     *       --es worker_url http://localhost:8787 --ei book_id 937 --ez dev_mode false
      */
     private fun readLaunchExtras() {
         intent.getStringExtra(EXTRA_WORKER_URL)?.let { workerUrlInput.setText(it) }

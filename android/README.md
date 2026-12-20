@@ -95,7 +95,7 @@ If you have a token from MagicBlox's [`/authentication`](https://api.magicblox.c
 
 - To view a book, pass the book id to the show function:
 
-        magicBloxReader.show(578)
+        magicBloxReader.show(937)
 
 #### Turn to next / previous page
 

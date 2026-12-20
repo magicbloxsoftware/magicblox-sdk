@@ -14,7 +14,7 @@ import MagicBloxReader from 'react-native-magicblox-reader';
 // The Worker started by `./run.sh worker`. Replace it with your deployed
 // Worker (https://<your-worker>.workers.dev) when you have one.
 const DEFAULT_WORKER_URL = 'http://localhost:8787';
-const DEFAULT_BOOK_ID = '578';
+const DEFAULT_BOOK_ID = '937';
 
 function App() {
   const [bookId, setBookId] = useState(DEFAULT_BOOK_ID);

@@ -57,7 +57,7 @@ cp .dev.vars.example .dev.vars   # fill in your RapidAPI key
 npm run dev                      # http://localhost:8787
 
 curl -X POST http://localhost:8787/token
-curl -H "Authorization: Bearer <accessToken from above>" "http://localhost:8787/book?nid=578"
+curl -H "Authorization: Bearer <accessToken from above>" "http://localhost:8787/book?nid=937"
 ```
 
 ## RapidAPI or direct

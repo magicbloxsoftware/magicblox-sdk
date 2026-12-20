@@ -87,7 +87,7 @@ Tap the button in the app to open a book.
 
 | Option | What it does |
 |---|---|
-| `--book 578` | Opens this book instead of the starter's default (iOS and Android starters) |
+| `--book 937` | Opens this book instead of the starter's default (iOS and Android starters) |
 | `--dev` | Makes the Worker use the MagicBlox dev API. Needs `ENDPOINT=direct` and dev credentials; see [Dev API](#dev-api) |
 | `--localhost` | Keeps the Worker private to your computer; see [Phones and the local Worker](#phones-and-the-local-worker) |
 | `--token <accessToken>` | Skips the Worker: gives the app this MagicBlox access token and lets it call MagicBlox directly (iOS and Android starters) |
@@ -160,7 +160,7 @@ curl -X POST http://localhost:8787/token
 # {"accessToken":"eyJhbGciOi...","tokenType":"Bearer","expiresIn":1800,"expiresAt":"..."}
 
 # 2. use it
-curl -H "Authorization: Bearer eyJhbGciOi..." "http://localhost:8787/book?nid=578"
+curl -H "Authorization: Bearer eyJhbGciOi..." "http://localhost:8787/book?nid=937"
 curl -H "Authorization: Bearer eyJhbGciOi..." "http://localhost:8787/categories"
 ```
 
