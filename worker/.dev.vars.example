@@ -1,0 +1,25 @@
+# Copy to .dev.vars for local development (`npm run dev`). Never commit .dev.vars.
+
+# Which MagicBlox API the Worker uses:
+#   rapidapi   MagicBlox on RapidAPI (default). Needs RAPID_API_KEY.
+#   direct     The MagicBlox API itself. Needs MAGICBLOX_APP_ID and MAGICBLOX_SECRET_KEY.
+ENDPOINT=rapidapi
+
+# For ENDPOINT=rapidapi: your key from
+# https://rapidapi.com/superdad-apps-superdad-apps-default/api/magicblox
+RAPID_API_KEY=your-rapidapi-key
+
+# For ENDPOINT=direct:
+# MAGICBLOX_APP_ID=your-app-id
+# MAGICBLOX_SECRET_KEY=your-secret-key
+
+# Local testing only: /token then gives a session token to anyone who asks,
+# without running authorizeCaller(). Never set this on a deployed Worker.
+# `npm run dev` listens on your whole local network so phones can reach it, which
+# means anyone on that network can read books through it while it runs. On a
+# network you do not trust, use `npm run dev:local` instead.
+ALLOW_UNAUTHENTICATED=true
+
+# Optional: a separate key for signing session tokens. Without it the key is
+# derived from RAPID_API_KEY or MAGICBLOX_SECRET_KEY.
+# SESSION_SECRET=any-long-random-string

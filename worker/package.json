@@ -1,0 +1,17 @@
+{
+	"name": "magicblox-token-proxy",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "wrangler dev --ip 0.0.0.0",
+		"dev:local": "wrangler dev",
+		"deploy": "wrangler deploy",
+		"deploy:dev": "wrangler deploy --env dev",
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^5.20261217.1",
+		"typescript": "^7.1.2",
+		"wrangler": "^4.176.0"
+	}
+}

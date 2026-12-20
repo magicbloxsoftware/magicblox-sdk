@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape xmlns:android="http://schemas.android.com/apk/res/android"
+            android:shape="oval">
+            <solid android:color="@color/grayDark15"/>
+        </shape>
+    </item>
+    <item
+        android:top="8dp"
+        android:left="7dp"
+        android:right="9dp"
+        android:bottom="8dp"
+        android:drawable="@drawable/ic_chevron_left50" />
+</layer-list>

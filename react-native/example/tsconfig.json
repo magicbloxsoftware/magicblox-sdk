@@ -1,0 +1,11 @@
+{
+  "extends": "@react-native/typescript-config",
+  "compilerOptions": {
+    "types": [],
+    // react-native-magicblox-reader is a symlink to the folder above; keep its
+    // files under node_modules so their imports resolve from this app.
+    "preserveSymlinks": true
+  },
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["**/node_modules", "**/Pods"]
+}

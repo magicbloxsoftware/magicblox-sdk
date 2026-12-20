@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="grayLight80">#CC5A5A5A</color>
+    <color name="grayLight70">#B35A5A5A</color>
+    <color name="grayDark25">#40373636</color>
+    <color name="grayDark15">#26373636</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="white50">#80FFFFFF</color>
+</resources>

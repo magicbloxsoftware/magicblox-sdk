@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+__MACOSX/
+*.patch
+# --- iOS ---
+/.build
+/.swiftpm
+xcuserdata/
+*.xcworkspace
+!**/*.xcodeproj/project.xcworkspace
+Pods/
+Podfile.lock
+/ios/Build
+/ios/Example/Build
+DerivedData/
+
+# --- Android ---
+/android/.gradle
+/android/.idea
+/android/local.properties
+/android/build
+/android/*/build
+/android/captures
+*.iml
+.externalNativeBuild
+.cxx
+
+# --- Worker ---
+node_modules/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+
+# --- run.sh ---
+/.run
+*.zip

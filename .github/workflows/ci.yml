@@ -1,0 +1,142 @@
+name: CI
+
+# Builds every project and starter app on each push to main and each pull request.
+
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+  pull_request:
+
+jobs:
+  ios:
+    name: iOS (Swift package)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Builds the library the way customers get it: from the root Package.swift.
+      - name: Build for iOS Simulator
+        run: |
+          xcodebuild build \
+            -scheme MagicBloxSwift \
+            -destination 'generic/platform=iOS Simulator' \
+            -skipPackagePluginValidation
+
+  android:
+    name: Android (library, sample, Maven Central bundle)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build library and sample app
+        run: ./gradlew :MagicBloxReader:assembleRelease :sample:assembleDebug
+      - name: Build the (unsigned) Maven Central bundle
+        run: scripts/release.sh 0.0.0 --dry-run
+
+  worker:
+    name: Worker (typecheck)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+
+  ios-starter:
+    name: iOS starter (CocoaPods)
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: ios/Example
+    steps:
+      - uses: actions/checkout@v4
+      - run: pod install
+      - name: Build for iOS Simulator
+        run: |
+          xcodebuild build \
+            -workspace "Reader Example.xcworkspace" \
+            -scheme "Reader Example" \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO
+
+  react-native:
+    name: React Native (typecheck, JavaScript bundles)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: react-native/example
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: react-native/example/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx react-native bundle --platform ios --dev false --entry-file index.js --bundle-output /tmp/ios.jsbundle
+      - run: npx react-native bundle --platform android --dev false --entry-file index.js --bundle-output /tmp/android.jsbundle
+
+  react-native-android:
+    name: React Native starter (Android build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: react-native/example/package-lock.json
+      - uses: gradle/actions/setup-gradle@v4
+      # The starter takes the native reader from the local Maven repository.
+      - name: Build the native Android reader
+        working-directory: android
+        run: ./gradlew :MagicBloxReader:publishReleasePublicationToMavenLocal
+      - run: npm ci
+        working-directory: react-native/example
+      - name: Build the starter
+        working-directory: react-native/example/android
+        run: ./gradlew :app:assembleDebug
+
+  react-native-ios:
+    name: React Native starter (iOS build)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: react-native/example/package-lock.json
+      - run: npm ci
+        working-directory: react-native/example
+      - run: pod install
+        working-directory: react-native/example/ios
+      - name: Build for iOS Simulator
+        working-directory: react-native/example/ios
+        run: |
+          xcodebuild build \
+            -workspace MagicBloxStarter.xcworkspace \
+            -scheme MagicBloxStarter \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO

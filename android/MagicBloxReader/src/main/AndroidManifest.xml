@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application android:largeHeap="true">
+        <!-- Software rendering is set on the reader only. It used to be set on
+             <application>, which switched it off for the whole host app. -->
+        <activity
+            android:name=".ui.reader.ReaderActivity"
+            android:exported="false"
+            android:hardwareAccelerated="false" />
+    </application>
+
+</manifest>

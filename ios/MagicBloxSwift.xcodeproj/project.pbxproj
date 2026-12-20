@@ -1,0 +1,659 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 52;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		47FCA6BCF2BA5C2EEA42D53D /* Pods_MagicBloxSwift.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DAF4758DE64DCAB8CB3D340 /* Pods_MagicBloxSwift.framework */; };
+		CA1B851A257F533C0066CF55 /* MagicBloxSwift.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CA1B8510257F533C0066CF55 /* MagicBloxSwift.framework */; };
+		CA1B851F257F533C0066CF55 /* MagicBloxSwiftTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1B851E257F533C0066CF55 /* MagicBloxSwiftTests.swift */; };
+		CA1B8521257F533C0066CF55 /* MagicBloxSwift.h in Headers */ = {isa = PBXBuildFile; fileRef = CA1B8513257F533C0066CF55 /* MagicBloxSwift.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		CA1B852D257F53780066CF55 /* MBBookReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1B852C257F53780066CF55 /* MBBookReader.swift */; };
+		CA20D94D25BA907B00B18C9C /* UICollectionView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA20D94C25BA907B00B18C9C /* UICollectionView+Extension.swift */; };
+		CA20D95125BA90DF00B18C9C /* MBBookReaderPageNavigatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA20D95025BA90DF00B18C9C /* MBBookReaderPageNavigatorView.swift */; };
+		CA906A7F2583288200486BA2 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA906A7E2583288200486BA2 /* Extensions.swift */; };
+		CA906A85258329BC00486BA2 /* BookSwiperViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA906A84258329BC00486BA2 /* BookSwiperViewModel.swift */; };
+		CA906A8925832B1900486BA2 /* BookPageCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA906A8825832B1900486BA2 /* BookPageCell.swift */; };
+		CA9D882225AD616E00294681 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA9D882125AD616E00294681 /* Theme.swift */; };
+		CAA4796425809A6800B6EB78 /* API.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA4796325809A6800B6EB78 /* API.swift */; };
+		CAA4796D2580A1AF00B6EB78 /* MBModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA4796C2580A1AF00B6EB78 /* MBModels.swift */; };
+		CAC6142E2583591A00677D37 /* CircleIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAC6142D2583591A00677D37 /* CircleIcon.swift */; };
+		CAF0E6912586B81A00DF307C /* Errors.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAF0E6902586B81A00DF307C /* Errors.swift */; };
+		CAF7A64B2589B91D00787D4D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CAF7A63C2589B39500787D4D /* Assets.xcassets */; platformFilter = ios; };
+		F4382C35FE9C7E944B972A0A /* Pods_MagicBloxSwift_MagicBloxSwiftTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B75E5E556416B7C259BD4EC4 /* Pods_MagicBloxSwift_MagicBloxSwiftTests.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CA1B851B257F533C0066CF55 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CA1B8507257F533B0066CF55 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CA1B850F257F533C0066CF55;
+			remoteInfo = MagicBloxSwift;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		3DAF4758DE64DCAB8CB3D340 /* Pods_MagicBloxSwift.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MagicBloxSwift.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		425F5DCAA6AB8458C309449F /* Pods-MagicBloxSwift.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MagicBloxSwift.debug.xcconfig"; path = "Target Support Files/Pods-MagicBloxSwift/Pods-MagicBloxSwift.debug.xcconfig"; sourceTree = "<group>"; };
+		79D074E8EEA70506FE63DFFB /* Pods-MagicBloxSwift-MagicBloxSwiftTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MagicBloxSwift-MagicBloxSwiftTests.debug.xcconfig"; path = "Target Support Files/Pods-MagicBloxSwift-MagicBloxSwiftTests/Pods-MagicBloxSwift-MagicBloxSwiftTests.debug.xcconfig"; sourceTree = "<group>"; };
+		AF1461FF5DC207ADB4D299A2 /* Pods-MagicBloxSwift.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MagicBloxSwift.release.xcconfig"; path = "Target Support Files/Pods-MagicBloxSwift/Pods-MagicBloxSwift.release.xcconfig"; sourceTree = "<group>"; };
+		B75E5E556416B7C259BD4EC4 /* Pods_MagicBloxSwift_MagicBloxSwiftTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MagicBloxSwift_MagicBloxSwiftTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		C534CAF53D3EB83D904C2096 /* Pods-MagicBloxSwift-MagicBloxSwiftTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MagicBloxSwift-MagicBloxSwiftTests.release.xcconfig"; path = "Target Support Files/Pods-MagicBloxSwift-MagicBloxSwiftTests/Pods-MagicBloxSwift-MagicBloxSwiftTests.release.xcconfig"; sourceTree = "<group>"; };
+		CA1B8510257F533C0066CF55 /* MagicBloxSwift.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = MagicBloxSwift.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA1B8513257F533C0066CF55 /* MagicBloxSwift.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MagicBloxSwift.h; sourceTree = "<group>"; };
+		CA1B8514257F533C0066CF55 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CA1B8519257F533C0066CF55 /* MagicBloxSwiftTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MagicBloxSwiftTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA1B851E257F533C0066CF55 /* MagicBloxSwiftTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicBloxSwiftTests.swift; sourceTree = "<group>"; };
+		CA1B8520257F533C0066CF55 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CA1B852C257F53780066CF55 /* MBBookReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MBBookReader.swift; sourceTree = "<group>"; };
+		CA1B8551257F60440066CF55 /* TinyConstraints.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = TinyConstraints.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA20D94C25BA907B00B18C9C /* UICollectionView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UICollectionView+Extension.swift"; sourceTree = "<group>"; };
+		CA20D95025BA90DF00B18C9C /* MBBookReaderPageNavigatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MBBookReaderPageNavigatorView.swift; sourceTree = "<group>"; };
+		CA906A7E2583288200486BA2 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		CA906A84258329BC00486BA2 /* BookSwiperViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookSwiperViewModel.swift; sourceTree = "<group>"; };
+		CA906A8825832B1900486BA2 /* BookPageCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookPageCell.swift; sourceTree = "<group>"; };
+		CA9D882125AD616E00294681 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		CAA4796325809A6800B6EB78 /* API.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = API.swift; sourceTree = "<group>"; };
+		CAA4796C2580A1AF00B6EB78 /* MBModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MBModels.swift; sourceTree = "<group>"; };
+		CAC6142D2583591A00677D37 /* CircleIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircleIcon.swift; sourceTree = "<group>"; };
+		CAF0E6902586B81A00DF307C /* Errors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Errors.swift; sourceTree = "<group>"; };
+		CAF7A63C2589B39500787D4D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = MagicBloxSwift/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CA1B850D257F533C0066CF55 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				47FCA6BCF2BA5C2EEA42D53D /* Pods_MagicBloxSwift.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA1B8516257F533C0066CF55 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA1B851A257F533C0066CF55 /* MagicBloxSwift.framework in Frameworks */,
+				F4382C35FE9C7E944B972A0A /* Pods_MagicBloxSwift_MagicBloxSwiftTests.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2A919C974880E46864295AD2 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				CA1B8551257F60440066CF55 /* TinyConstraints.framework */,
+				3DAF4758DE64DCAB8CB3D340 /* Pods_MagicBloxSwift.framework */,
+				B75E5E556416B7C259BD4EC4 /* Pods_MagicBloxSwift_MagicBloxSwiftTests.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		96E1A3FC867567AE606DA754 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				425F5DCAA6AB8458C309449F /* Pods-MagicBloxSwift.debug.xcconfig */,
+				AF1461FF5DC207ADB4D299A2 /* Pods-MagicBloxSwift.release.xcconfig */,
+				79D074E8EEA70506FE63DFFB /* Pods-MagicBloxSwift-MagicBloxSwiftTests.debug.xcconfig */,
+				C534CAF53D3EB83D904C2096 /* Pods-MagicBloxSwift-MagicBloxSwiftTests.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		CA1B8506257F533B0066CF55 = {
+			isa = PBXGroup;
+			children = (
+				CA1B8512257F533C0066CF55 /* MagicBloxSwift */,
+				CA1B851D257F533C0066CF55 /* MagicBloxSwiftTests */,
+				CA1B8511257F533C0066CF55 /* Products */,
+				96E1A3FC867567AE606DA754 /* Pods */,
+				2A919C974880E46864295AD2 /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		CA1B8511257F533C0066CF55 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CA1B8510257F533C0066CF55 /* MagicBloxSwift.framework */,
+				CA1B8519257F533C0066CF55 /* MagicBloxSwiftTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CA1B8512257F533C0066CF55 /* MagicBloxSwift */ = {
+			isa = PBXGroup;
+			children = (
+				CA20D94925BA906A00B18C9C /* Extensions */,
+				CA9D882025AD615200294681 /* Constants */,
+				CAC6142C2583590F00677D37 /* View */,
+				CA906A83258329A000486BA2 /* Model */,
+				CA906A822583299600486BA2 /* ViewModel */,
+				CA1B8513257F533C0066CF55 /* MagicBloxSwift.h */,
+				CA1B8514257F533C0066CF55 /* Info.plist */,
+				CA1B852C257F53780066CF55 /* MBBookReader.swift */,
+				CA906A7E2583288200486BA2 /* Extensions.swift */,
+				CA906A8825832B1900486BA2 /* BookPageCell.swift */,
+				CAF7A63C2589B39500787D4D /* Assets.xcassets */,
+			);
+			path = MagicBloxSwift;
+			sourceTree = "<group>";
+		};
+		CA1B851D257F533C0066CF55 /* MagicBloxSwiftTests */ = {
+			isa = PBXGroup;
+			children = (
+				CA1B851E257F533C0066CF55 /* MagicBloxSwiftTests.swift */,
+				CA1B8520257F533C0066CF55 /* Info.plist */,
+			);
+			path = MagicBloxSwiftTests;
+			sourceTree = "<group>";
+		};
+		CA20D94925BA906A00B18C9C /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				CA20D94C25BA907B00B18C9C /* UICollectionView+Extension.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		CA906A822583299600486BA2 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				CA906A84258329BC00486BA2 /* BookSwiperViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		CA906A83258329A000486BA2 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				CAA4796325809A6800B6EB78 /* API.swift */,
+				CAA4796C2580A1AF00B6EB78 /* MBModels.swift */,
+				CAF0E6902586B81A00DF307C /* Errors.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		CA9D882025AD615200294681 /* Constants */ = {
+			isa = PBXGroup;
+			children = (
+				CA9D882125AD616E00294681 /* Theme.swift */,
+			);
+			path = Constants;
+			sourceTree = "<group>";
+		};
+		CAC6142C2583590F00677D37 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				CAC6142D2583591A00677D37 /* CircleIcon.swift */,
+				CA20D95025BA90DF00B18C9C /* MBBookReaderPageNavigatorView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		CA1B850B257F533C0066CF55 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA1B8521257F533C0066CF55 /* MagicBloxSwift.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		CA1B850F257F533C0066CF55 /* MagicBloxSwift */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA1B8524257F533C0066CF55 /* Build configuration list for PBXNativeTarget "MagicBloxSwift" */;
+			buildPhases = (
+				614135D2CB949ACE473D1270 /* [CP] Check Pods Manifest.lock */,
+				CA1B850B257F533C0066CF55 /* Headers */,
+				CA1B850C257F533C0066CF55 /* Sources */,
+				CA1B850D257F533C0066CF55 /* Frameworks */,
+				CA1B850E257F533C0066CF55 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MagicBloxSwift;
+			productName = MagicBloxSwift;
+			productReference = CA1B8510257F533C0066CF55 /* MagicBloxSwift.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		CA1B8518257F533C0066CF55 /* MagicBloxSwiftTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA1B8527257F533C0066CF55 /* Build configuration list for PBXNativeTarget "MagicBloxSwiftTests" */;
+			buildPhases = (
+				B7C7F90FEEA40E9AA133E68B /* [CP] Check Pods Manifest.lock */,
+				CA1B8515257F533C0066CF55 /* Sources */,
+				CA1B8516257F533C0066CF55 /* Frameworks */,
+				CA1B8517257F533C0066CF55 /* Resources */,
+				5DB26250B325BCBE490F65A1 /* [CP] Embed Pods Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CA1B851C257F533C0066CF55 /* PBXTargetDependency */,
+			);
+			name = MagicBloxSwiftTests;
+			productName = MagicBloxSwiftTests;
+			productReference = CA1B8519257F533C0066CF55 /* MagicBloxSwiftTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CA1B8507257F533B0066CF55 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1220;
+				LastUpgradeCheck = 1220;
+				TargetAttributes = {
+					CA1B850F257F533C0066CF55 = {
+						CreatedOnToolsVersion = 12.2;
+						LastSwiftMigration = 1220;
+					};
+					CA1B8518257F533C0066CF55 = {
+						CreatedOnToolsVersion = 12.2;
+					};
+				};
+			};
+			buildConfigurationList = CA1B850A257F533B0066CF55 /* Build configuration list for PBXProject "MagicBloxSwift" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = CA1B8506257F533B0066CF55;
+			productRefGroup = CA1B8511257F533C0066CF55 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CA1B850F257F533C0066CF55 /* MagicBloxSwift */,
+				CA1B8518257F533C0066CF55 /* MagicBloxSwiftTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CA1B850E257F533C0066CF55 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CAF7A64B2589B91D00787D4D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA1B8517257F533C0066CF55 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		5DB26250B325BCBE490F65A1 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MagicBloxSwift-MagicBloxSwiftTests/Pods-MagicBloxSwift-MagicBloxSwiftTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MagicBloxSwift-MagicBloxSwiftTests/Pods-MagicBloxSwift-MagicBloxSwiftTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MagicBloxSwift-MagicBloxSwiftTests/Pods-MagicBloxSwift-MagicBloxSwiftTests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		614135D2CB949ACE473D1270 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-MagicBloxSwift-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		B7C7F90FEEA40E9AA133E68B /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-MagicBloxSwift-MagicBloxSwiftTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CA1B850C257F533C0066CF55 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA906A7F2583288200486BA2 /* Extensions.swift in Sources */,
+				CAC6142E2583591A00677D37 /* CircleIcon.swift in Sources */,
+				CA906A85258329BC00486BA2 /* BookSwiperViewModel.swift in Sources */,
+				CA906A8925832B1900486BA2 /* BookPageCell.swift in Sources */,
+				CA1B852D257F53780066CF55 /* MBBookReader.swift in Sources */,
+				CAA4796D2580A1AF00B6EB78 /* MBModels.swift in Sources */,
+				CA20D94D25BA907B00B18C9C /* UICollectionView+Extension.swift in Sources */,
+				CA20D95125BA90DF00B18C9C /* MBBookReaderPageNavigatorView.swift in Sources */,
+				CAA4796425809A6800B6EB78 /* API.swift in Sources */,
+				CA9D882225AD616E00294681 /* Theme.swift in Sources */,
+				CAF0E6912586B81A00DF307C /* Errors.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA1B8515257F533C0066CF55 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA1B851F257F533C0066CF55 /* MagicBloxSwiftTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CA1B851C257F533C0066CF55 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CA1B850F257F533C0066CF55 /* MagicBloxSwift */;
+			targetProxy = CA1B851B257F533C0066CF55 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		CA1B8522257F533C0066CF55 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		CA1B8523257F533C0066CF55 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		CA1B8525257F533C0066CF55 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 425F5DCAA6AB8458C309449F /* Pods-MagicBloxSwift.debug.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = 7LF48JHXT5;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = MagicBloxSwift/Info.plist;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.magicblox.MagicBloxSwift;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CA1B8526257F533C0066CF55 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AF1461FF5DC207ADB4D299A2 /* Pods-MagicBloxSwift.release.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = 7LF48JHXT5;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = MagicBloxSwift/Info.plist;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.magicblox.MagicBloxSwift;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CA1B8528257F533C0066CF55 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 79D074E8EEA70506FE63DFFB /* Pods-MagicBloxSwift-MagicBloxSwiftTests.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 7LF48JHXT5;
+				INFOPLIST_FILE = MagicBloxSwiftTests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.magicblox.MagicBloxSwiftTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CA1B8529257F533C0066CF55 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C534CAF53D3EB83D904C2096 /* Pods-MagicBloxSwift-MagicBloxSwiftTests.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 7LF48JHXT5;
+				INFOPLIST_FILE = MagicBloxSwiftTests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.magicblox.MagicBloxSwiftTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CA1B850A257F533B0066CF55 /* Build configuration list for PBXProject "MagicBloxSwift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA1B8522257F533C0066CF55 /* Debug */,
+				CA1B8523257F533C0066CF55 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CA1B8524257F533C0066CF55 /* Build configuration list for PBXNativeTarget "MagicBloxSwift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA1B8525257F533C0066CF55 /* Debug */,
+				CA1B8526257F533C0066CF55 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CA1B8527257F533C0066CF55 /* Build configuration list for PBXNativeTarget "MagicBloxSwiftTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA1B8528257F533C0066CF55 /* Debug */,
+				CA1B8529257F533C0066CF55 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CA1B8507257F533B0066CF55 /* Project object */;
+}

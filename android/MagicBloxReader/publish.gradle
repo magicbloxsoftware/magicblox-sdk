@@ -1,0 +1,129 @@
+// Publishing for MagicBloxReader.
+//
+// Builds a signed bundle that Maven Central accepts:
+//
+//   ./gradlew :MagicBloxReader:centralBundle -PsignRelease
+//   -> MagicBloxReader/build/central/magicbloxreader-<version>-central-bundle.zip
+//
+// scripts/release.sh runs this and uploads the bundle. The coordinates come
+// from GROUP, POM_ARTIFACT_ID and VERSION_NAME in gradle.properties.
+
+apply plugin: 'maven-publish'
+apply plugin: 'signing'
+
+group = GROUP
+version = VERSION_NAME
+
+def repoUrl = 'https://github.com/magicbloxsoftware/magicblox-sdk'
+def stagingDir = layout.buildDirectory.dir('central-staging').get().asFile
+def signRelease = project.hasProperty('signRelease')
+def publishSources = (findProperty('PUBLISH_SOURCES') ?: 'true').toString().toBoolean()
+
+// Maven Central requires a sources jar and a javadoc jar next to every artifact.
+// They may be placeholders, which is what the javadoc jar is (and the sources
+// jar too when PUBLISH_SOURCES=false).
+tasks.register('sourcesJar', Jar) {
+    archiveClassifier.set('sources')
+    if (publishSources) {
+        from { android.sourceSets.main.java.srcDirs }
+    } else {
+        from rootProject.file('../LICENSE.md')
+    }
+}
+
+tasks.register('javadocJar', Jar) {
+    archiveClassifier.set('javadoc')
+    from rootProject.file('README.md')
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                // The release AAR plus a POM listing its dependencies.
+                from components.release
+
+                groupId = GROUP
+                artifactId = POM_ARTIFACT_ID
+                version = VERSION_NAME
+
+                artifact tasks.named('sourcesJar')
+                artifact tasks.named('javadocJar')
+
+                pom {
+                    name = 'MagicBlox Reader'
+                    description = 'Book reader for Android that displays content from the MagicBlox API.'
+                    url = 'https://magicblox.com'
+                    licenses {
+                        license {
+                            name = 'MagicBlox Inc. Reader License'
+                            url = "${repoUrl}/blob/main/LICENSE.md"
+                            distribution = 'repo'
+                        }
+                    }
+                    developers {
+                        developer {
+                            id = 'magicbloxsoftware'
+                            name = 'MagicBlox Inc.'
+                            url = 'https://magicblox.com'
+                        }
+                    }
+                    scm {
+                        url = repoUrl
+                        connection = "scm:git:${repoUrl}.git"
+                        developerConnection = 'scm:git:ssh://git@github.com/magicbloxsoftware/magicblox-sdk.git'
+                    }
+                }
+            }
+        }
+
+        repositories {
+            // A folder laid out like a Maven repository; centralBundle zips it.
+            maven {
+                name = 'centralStaging'
+                url = stagingDir.toURI()
+            }
+        }
+    }
+
+    // Maven Central requires every file to be GPG-signed. Signing only runs
+    // when -PsignRelease is passed, so ordinary builds need no key.
+    //   CI:      set SIGNING_KEY (ASCII-armored private key) and SIGNING_PASSWORD
+    //   locally: leave them unset and your gpg keyring is used
+    signing {
+        required { signRelease }
+        def signingKey = System.getenv('SIGNING_KEY')
+        if (signingKey) {
+            useInMemoryPgpKeys(signingKey, System.getenv('SIGNING_PASSWORD'))
+        } else {
+            // Gradle looks for a binary called gpg2 by default; current GnuPG
+            // installs only ship gpg.
+            if (!project.hasProperty('signing.gnupg.executable')) {
+                project.ext.set('signing.gnupg.executable', 'gpg')
+            }
+            useGpgCmd()
+        }
+        sign publishing.publications.release
+    }
+    tasks.withType(Sign).configureEach {
+        onlyIf { signRelease }
+    }
+
+    // Start every staging run from an empty folder so old versions never leak
+    // into a new bundle.
+    tasks.matching { it.name == 'publishReleasePublicationToCentralStagingRepository' }.configureEach {
+        doFirst { project.delete(stagingDir) }
+    }
+}
+
+tasks.register('centralBundle', Zip) {
+    description = 'Builds the zip to upload to the Maven Central Portal.'
+    group = 'publishing'
+    dependsOn 'publishReleasePublicationToCentralStagingRepository'
+
+    from stagingDir
+    // Repository index files are not part of a Central bundle.
+    exclude '**/maven-metadata.xml*'
+    archiveFileName.set("${POM_ARTIFACT_ID}-${VERSION_NAME}-central-bundle.zip")
+    destinationDirectory.set(layout.buildDirectory.dir('central'))
+}

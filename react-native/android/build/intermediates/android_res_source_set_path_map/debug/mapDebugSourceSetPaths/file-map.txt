@@ -1,0 +1,9 @@
+com.magicblox.reactnative.react-native-magicblox-reader-pngs-0 /Users/agustinroldan/git/mb/public/magicblox-sdk/react-native/example/node_modules/react-native-magicblox-reader/android/build/generated/res/pngs/debug
+com.magicblox.reactnative.react-native-magicblox-reader-updated_navigation_xml-1 /Users/agustinroldan/git/mb/public/magicblox-sdk/react-native/example/node_modules/react-native-magicblox-reader/android/build/generated/updated_navigation_xml/debug
+com.magicblox.reactnative.react-native-magicblox-reader-mergeDebugResources-2 /Users/agustinroldan/git/mb/public/magicblox-sdk/react-native/example/node_modules/react-native-magicblox-reader/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
+com.magicblox.reactnative.react-native-magicblox-reader-mergeDebugResources-3 /Users/agustinroldan/git/mb/public/magicblox-sdk/react-native/example/node_modules/react-native-magicblox-reader/android/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
+com.magicblox.reactnative.react-native-magicblox-reader-debug-4 /Users/agustinroldan/git/mb/public/magicblox-sdk/react-native/example/node_modules/react-native-magicblox-reader/android/build/intermediates/merged_res/debug/mergeDebugResources
+com.magicblox.reactnative.react-native-magicblox-reader-debug-5 /Users/agustinroldan/git/mb/public/magicblox-sdk/react-native/example/node_modules/react-native-magicblox-reader/android/build/intermediates/packaged_res/debug/packageDebugResources
+com.magicblox.reactnative.react-native-magicblox-reader-debug-6 /Users/agustinroldan/git/mb/public/magicblox-sdk/react-native/example/node_modules/react-native-magicblox-reader/android/src/debug/res
+com.magicblox.reactnative.react-native-magicblox-reader-main-7 /Users/agustinroldan/git/mb/public/magicblox-sdk/react-native/example/node_modules/react-native-magicblox-reader/android/src/main/res
+gradleHome-0 /Users/agustinroldan/.gradle

@@ -1,0 +1,37 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "magicblox-token-proxy",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-01",
+	"observability": { "enabled": true },
+
+	// Production (default): `npm run deploy`
+	"vars": {
+		// Which MagicBlox API the Worker uses:
+		//   "rapidapi"  MagicBlox on RapidAPI. Needs the RAPID_API_KEY secret.
+		//   "direct"    The MagicBlox API itself. Needs the MAGICBLOX_APP_ID and
+		//               MAGICBLOX_SECRET_KEY secrets.
+		"ENDPOINT": "rapidapi",
+		"RAPID_API_URL": "https://magicblox.p.rapidapi.com/v1",
+		"MAGICBLOX_API_URL": "https://api.magicblox.com/v1"
+	},
+
+	// Dev API: `npm run deploy:dev` deploys a separate Worker, magicblox-token-proxy-dev.
+	// The dev API is not on RapidAPI, so this Worker always goes direct.
+	"env": {
+		"dev": {
+			"vars": {
+				"ENDPOINT": "direct",
+				"RAPID_API_URL": "https://magicblox.p.rapidapi.com/v1",
+				"MAGICBLOX_API_URL": "https://api.magicblox.com/v1"
+			}
+		}
+	}
+
+	// Secrets are NOT stored in this file. Set the ones your ENDPOINT needs:
+	//   npx wrangler secret put RAPID_API_KEY           (rapidapi)
+	//   npx wrangler secret put MAGICBLOX_APP_ID        (direct)
+	//   npx wrangler secret put MAGICBLOX_SECRET_KEY    (direct)
+	//   npx wrangler secret put SESSION_SECRET          (optional, see README.md)
+	// (add `--env dev` for the dev Worker)
+}

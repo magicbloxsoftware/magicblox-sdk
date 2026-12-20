@@ -1,0 +1,34 @@
+// Android half of react-native-magicblox-reader. Built as part of the app
+// that uses it; React Native's Gradle plugin supplies the plugin versions,
+// repositories and the generated NativeMagicBloxReaderSpec class.
+
+def getExtOrDefault(name, defaultValue) {
+    return rootProject.ext.has(name) ? rootProject.ext.get(name) : defaultValue
+}
+
+// The native Android reader this module wraps. An app can pick another version
+// with magicbloxReaderVersion in its gradle.properties.
+def magicbloxReaderVersion = rootProject.findProperty('magicbloxReaderVersion') ?: '2.0.0'
+
+apply plugin: 'com.android.library'
+apply plugin: 'com.facebook.react'
+
+android {
+    namespace 'com.magicblox.reactnative'
+
+    compileSdkVersion getExtOrDefault('compileSdkVersion', 36)
+
+    defaultConfig {
+        minSdkVersion getExtOrDefault('minSdkVersion', 24)
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.facebook.react:react-android'
+    implementation "io.github.magicbloxsoftware:magicbloxreader:${magicbloxReaderVersion}"
+}
